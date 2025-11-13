@@ -1,0 +1,114 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+
+
+@import "tailwindcss";
+
+
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark;
+}
+
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+
+* {
+  font-family: "Lora", serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+
+.navbar .active {
+  color: crimson;
+  font-weight: bold;
+  border: 1px solid #CAC8C8FF;
+  border-radius: 20px;
+  background: rgb(243, 226, 226);
+  padding: 0.3rem 0.8rem;
+}
+
+
+a {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #2563eb;
+}
+
+
+img {
+  max-width: 100%;
+  display: block;
+  border-radius: 10px;
+}
+
+
+button {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+
+table {
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #e5e7eb; 
+}
+
+thead {
+  background-color: #f3f4f6; 
+}
+
+
+[data-theme="dark"] {
+  .glass-card {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .navbar .active {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #f87171;
+  }
+
+  body {
+    background-color: #111827; 
+    color: #f3f4f6; 
+  }
+
+  table, th, td {
+    border-color: #374151; 
+  }
+
+  thead {
+    background-color: #1f2937; 
+  }
+}
+
